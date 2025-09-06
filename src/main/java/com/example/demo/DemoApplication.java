@@ -14,14 +14,14 @@ public class DemoApplication {
 		// ApplicationContext context = SpringApplication.run(DemoApplication.class, args);
 		
 		// To Close the application manually
-		// ConfigurableApplicationContext context = SpringApplication.run(DemoApplication.class, args);
+		ConfigurableApplicationContext context = SpringApplication.run(DemoApplication.class, args);
 		
 		// Bean Scope singleton only created once and reuse on orderService2
-		// var orderService = context.getBean(OrderService.class);
-		// var orderService2 = context.getBean(OrderService.class);
-		// context.getBean(HeavyResource.class);
-		// orderService.placeOrder();
-		// context.close();
+		var orderService = context.getBean(OrderService.class);
+		var orderService2 = context.getBean(OrderService.class);
+		context.getBean(HeavyResource.class);
+		orderService.placeOrder();
+		context.close();
 
 		// Without beans => Manage object manually
 		// var orderService = new OrderService(new StripePaymentService());
@@ -40,11 +40,11 @@ public class DemoApplication {
 		// notificationManager.sendNotification("Hello World");
 
 		// Exercise 2
-		ApplicationContext context = SpringApplication.run(DemoApplication.class, args);
-		var userService = context.getBean(UserService.class);
-		User user = new User(0, "user@gmail.com", "user123", "user");
-		userService.registerUser(user);
-		userService.registerUser(user);
+		// ApplicationContext context = SpringApplication.run(DemoApplication.class, args);
+		// var userService = context.getBean(UserService.class);
+		// User user = new User(0, "user@gmail.com", "user123", "user");
+		// userService.registerUser(user);
+		// userService.registerUser(user);
 	}
 
 }
