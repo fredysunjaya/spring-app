@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import org.springframework.boot.SpringApplication;
+import com.example.demo.entities.User;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -9,19 +10,37 @@ import org.springframework.context.ConfigurableApplicationContext;
 public class DemoApplication {
 
 	public static void main(String[] args) {
+		// var user = new User(1L, "name", "email", "password");
+		// // user.setName("John");
+		// // user.setEmail("john@gmail.com");
+		// // user.setPassword("asd");
+
+		// Using builder to make Instance
+		var user = User.builder()
+			.name("John")
+			.password("asd")
+			.build();
+
+
+
+
+
+
+
+
 		// Spring is a container, and beans are managed objects
 		// With beans (Springs Container => manage object automatically)
 		// ApplicationContext context = SpringApplication.run(DemoApplication.class, args);
 		
 		// To Close the application manually
-		ConfigurableApplicationContext context = SpringApplication.run(DemoApplication.class, args);
+		// ConfigurableApplicationContext context = SpringApplication.run(DemoApplication.class, args);
 		
 		// Bean Scope singleton only created once and reuse on orderService2
-		var orderService = context.getBean(OrderService.class);
-		var orderService2 = context.getBean(OrderService.class);
-		context.getBean(HeavyResource.class);
-		orderService.placeOrder();
-		context.close();
+		// var orderService = context.getBean(OrderService.class);
+		// var orderService2 = context.getBean(OrderService.class);
+		// context.getBean(HeavyResource.class);
+		// orderService.placeOrder();
+		// context.close();
 
 		// Without beans => Manage object manually
 		// var orderService = new OrderService(new StripePaymentService());
