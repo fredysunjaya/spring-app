@@ -16,6 +16,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -67,6 +68,9 @@ public class User {
     @Builder.Default
     private Set<Tag> tags = new HashSet<>();
 
+    @OneToOne(mappedBy = "user")
+    private Profile profile;
+
     public void addAddress(Address address) {
         addresses.add(address);
         address.setUser(this);
@@ -87,6 +91,16 @@ public class User {
     public void removeTag(Tag tag) {
         tags.remove(tag);
 		tag.setUsers(null);
+    }
+
+    public void addProfile(Profile profile) {
+        this.profile = profile;
+		profile.setUser(this);
+    }
+
+    public void removeProfile(Profile profile) {
+        this.profile = null;
+        profile.setUser(null);
     }
 
 

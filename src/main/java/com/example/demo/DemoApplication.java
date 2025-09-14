@@ -1,8 +1,11 @@
 package com.example.demo;
 
+import java.lang.module.ModuleDescriptor.Builder;
+
 import org.springframework.boot.SpringApplication;
 
 import com.example.demo.entities.Address;
+import com.example.demo.entities.Profile;
 import com.example.demo.entities.Tag;
 import com.example.demo.entities.User;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -34,8 +37,14 @@ public class DemoApplication {
 		// user.addAddress(address);
 		// user.removeAddress(address);
 
-		user.addTag("tags 1");
+		// user.addTag("tags 1");
+
+		var profile = Profile.builder()
+			.bio("bio")
+			.build();
 		
+		user.setProfile(profile);
+
 		System.out.println(user.toString());
 
 
