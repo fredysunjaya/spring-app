@@ -1,6 +1,8 @@
 package com.example.demo;
 
 import org.springframework.boot.SpringApplication;
+
+import com.example.demo.entities.Address;
 import com.example.demo.entities.User;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
@@ -21,9 +23,17 @@ public class DemoApplication {
 			.password("asd")
 			.build();
 
+		var address = Address.builder()
+			.street("street")
+			.city("city")
+			.state("state")
+			.zip("zip")
+			.build();
 
+		user.addAddress(address);
+		user.removeAddress(address);
 
-
+		System.out.println(user.toString());
 
 
 
