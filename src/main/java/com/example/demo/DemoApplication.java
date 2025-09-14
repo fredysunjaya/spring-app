@@ -1,10 +1,13 @@
 package com.example.demo;
 
 import java.lang.module.ModuleDescriptor.Builder;
+import java.math.BigDecimal;
 
 import org.springframework.boot.SpringApplication;
 
 import com.example.demo.entities.Address;
+import com.example.demo.entities.Category;
+import com.example.demo.entities.Product;
 import com.example.demo.entities.Profile;
 import com.example.demo.entities.Tag;
 import com.example.demo.entities.User;
@@ -22,10 +25,10 @@ public class DemoApplication {
 		// // user.setPassword("asd");
 
 		// Using builder to make Instance
-		var user = User.builder()
-			.name("John")
-			.password("asd")
-			.build();
+		// var user = User.builder()
+		// 	.name("John")
+		// 	.password("asd")
+		// 	.build();
 
 		// var address = Address.builder()
 		// 	.street("street")
@@ -39,13 +42,13 @@ public class DemoApplication {
 
 		// user.addTag("tags 1");
 
-		var profile = Profile.builder()
-			.bio("bio")
-			.build();
+		// var profile = Profile.builder()
+		// 	.bio("bio")
+		// 	.build();
 		
-		user.setProfile(profile);
+		// user.setProfile(profile);
 
-		System.out.println(user.toString());
+		// System.out.println(user.toString());
 
 
 
@@ -86,6 +89,16 @@ public class DemoApplication {
 		// User user = new User(0, "user@gmail.com", "user123", "user");
 		// userService.registerUser(user);
 		// userService.registerUser(user);
+
+		// Exercise 3
+		var category = new Category("category 1");
+		var product = Product.builder()
+			.name("asd")
+			.price(BigDecimal.valueOf(3.21))	
+			.build();
+
+		product.addCategory(category);
+		System.out.println(product.toString());
 	}
 
 }

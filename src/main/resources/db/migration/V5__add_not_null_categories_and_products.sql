@@ -1,0 +1,6 @@
+ALTER TABLE IF EXISTS public.categories
+    ALTER COLUMN name SET NOT NULL;
+
+ALTER TABLE IF EXISTS public.products
+    ALTER COLUMN name SET NOT NULL,
+    ALTER COLUMN price SET NOT NULL;
